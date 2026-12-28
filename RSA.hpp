@@ -46,14 +46,14 @@ long long gen_prv(long long p, long long q,long long e) {
 		d++;
 	}
 }
-long long encryption(long long M,long long e,long long N) {
+long long encryption(long long M,long long e_d,long long N) {
 	if (M >= N) {
 		std::cout << "N(p*q) must bigger then M";
 		exit(0);
 	}
-	return mod_pow(M, e, N);
+	return mod_pow(M, e_d, N);
 }
-long long decryption(long long C,long long d, long long N) {
-	return mod_pow(C, d, N);
+long long decryption(long long C,long long e_d, long long N) {
+	return mod_pow(C, e_d, N);
 }
 
